@@ -1,12 +1,14 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import {AvatarComponent} from './components/avatar/avatar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [RouterOutlet, AvatarComponent],
+templateUrl: './app.html',
+styleUrls: ['./app.scss']
 })
 export class App {
-  protected readonly title = signal('clase_3');
+ title = "clase_3"
 }
