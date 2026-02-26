@@ -1,0 +1,61 @@
+<div class="container">
+    <h2>Avatar</h2>
+    <div class="canvas-avatar">
+        <div class="cuerpo" [style.background-color]="colorFondo()" [style.width.px]="tamano()"
+            [style.height.px]="tamano()">
+
+            <div class="ojos">
+                <div class="ojo"></div>
+                <div class="ojo"></div>
+                @if(tieneLentes()){
+                <div class="lentes"></div>
+                }
+            </div>
+
+            <div class="boca">
+                @switch(tipoExpresion()){
+                @case(1){
+                <div class="feliz"></div>
+                }
+                @case(2){
+                <div class="sorprendido"></div>
+                }
+                @case(3){
+                <div class="serio"></div>
+                }
+                }
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="controles">
+        <label color>
+            <input type="color" [value]="colorFondo()" (input)="cambiarTamano($event)">
+        </label>
+
+        <label tamaño>
+            <input type="range" min="100" max="300" [value]="tamano()" (input)="cambiarTamano($event)">
+        </label>
+        <botton (click)="toggleLentes()">
+            {{tieneLentes()?'quita lentes':'pon lentes'}} (Boolean)
+        </botton>
+    </div>
+
+    <div class="expreiones">
+        <p>Expresion</p>
+        <button (click)="setExpresion($event)">
+            @switch(tipoExpresion()){
+            @case(1){
+            <div class="feliz"></div>
+            }
+            @case(2){
+            <div class="sorprendido"></div>
+            }
+            @case(3){
+            <div class="serio"></div>
+            }
+            }
+    </div>
+</div>
